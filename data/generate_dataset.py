@@ -45,8 +45,11 @@ def main():
     # inject ~1% missing values to exercise cleaning
     for c in ["income", "visits"]:
         df.loc[rng.random(n) < 0.01, c] = np.nan
+    # inject ~0.5% exact duplicate records to exercise duplicate removal
+    dups = df.sample(frac=0.005, random_state=a.seed)
+    df = pd.concat([df, dups]).sample(frac=1, random_state=a.seed).reset_index(drop=True)
     df.to_csv(a.out, index=False)
-    print(f"wrote {n} rows -> {a.out}")
+    print(f"wrote {len(df)} rows ({len(dups)} duplicates) -> {a.out}")
 
 
 if __name__ == "__main__":

@@ -1,42 +1,293 @@
-[
-  {
-    "n": 1,
-    "times": [
-      75.65393042564392,
-      76.55038189888
+{
+  "meta": {
+    "mode": "local",
+    "input": "/tmp/claude-0/s/241533802394/scratchpad/customers_2M.csv",
+    "repeats": 3,
+    "job_args": [
+      "--prep",
+      "fill_missing,drop_duplicates",
+      "--tasks",
+      "regression,classification,kmeans,fpgrowth,correlation",
+      "--no-save-prepared"
     ],
-    "mean": 76.10215616226196,
-    "speedup": 1.0,
-    "efficiency": 1.0
+    "executor_cores": 1
   },
-  {
-    "n": 2,
-    "times": [
-      52.970470905303955,
-      50.84613537788391
-    ],
-    "mean": 51.90830314159393,
-    "speedup": 1.4660883048839557,
-    "efficiency": 0.7330441524419778
-  },
-  {
-    "n": 4,
-    "times": [
-      43.62406587600708,
-      45.367491483688354
-    ],
-    "mean": 44.49577867984772,
-    "speedup": 1.7103230558077385,
-    "efficiency": 0.4275807639519346
-  },
-  {
-    "n": 8,
-    "times": [
-      46.30904483795166,
-      49.544644832611084
-    ],
-    "mean": 47.92684483528137,
-    "speedup": 1.5878816229988777,
-    "efficiency": 0.1984852028748597
-  }
-]
+  "rows": [
+    {
+      "n": 1,
+      "runs": [
+        {
+          "wall": 126.75,
+          "profile": 20.291,
+          "preparation": 16.963,
+          "regression": 16.608,
+          "classification": 22.741,
+          "kmeans": 34.623,
+          "fpgrowth": 9.318,
+          "correlation": 2.498,
+          "total": 123.118
+        },
+        {
+          "wall": 130.38,
+          "profile": 21.013,
+          "preparation": 18.055,
+          "regression": 17.122,
+          "classification": 22.068,
+          "kmeans": 36.177,
+          "fpgrowth": 9.931,
+          "correlation": 2.946,
+          "total": 127.405
+        },
+        {
+          "wall": 122.84,
+          "profile": 19.539,
+          "preparation": 18.137,
+          "regression": 15.203,
+          "classification": 21.276,
+          "kmeans": 33.171,
+          "fpgrowth": 9.842,
+          "correlation": 2.571,
+          "total": 119.816
+        }
+      ],
+      "mean": {
+        "profile": 20.281,
+        "preparation": 17.718,
+        "regression": 16.311,
+        "classification": 22.028,
+        "kmeans": 34.657,
+        "fpgrowth": 9.697,
+        "correlation": 2.672,
+        "total": 123.446,
+        "wall": 126.657
+      },
+      "speedup": {
+        "profile": 1.0,
+        "preparation": 1.0,
+        "regression": 1.0,
+        "classification": 1.0,
+        "kmeans": 1.0,
+        "fpgrowth": 1.0,
+        "correlation": 1.0,
+        "total": 1.0
+      },
+      "efficiency": {
+        "profile": 1.0,
+        "preparation": 1.0,
+        "regression": 1.0,
+        "classification": 1.0,
+        "kmeans": 1.0,
+        "fpgrowth": 1.0,
+        "correlation": 1.0,
+        "total": 1.0
+      }
+    },
+    {
+      "n": 2,
+      "runs": [
+        {
+          "wall": 80.09,
+          "profile": 14.088,
+          "preparation": 11.282,
+          "regression": 11.039,
+          "classification": 13.425,
+          "kmeans": 19.626,
+          "fpgrowth": 5.09,
+          "correlation": 1.825,
+          "total": 76.45
+        },
+        {
+          "wall": 78.49,
+          "profile": 13.557,
+          "preparation": 10.516,
+          "regression": 10.644,
+          "classification": 14.273,
+          "kmeans": 18.864,
+          "fpgrowth": 5.659,
+          "correlation": 1.706,
+          "total": 75.281
+        },
+        {
+          "wall": 75.81,
+          "profile": 13.365,
+          "preparation": 10.711,
+          "regression": 10.029,
+          "classification": 13.097,
+          "kmeans": 18.342,
+          "fpgrowth": 5.714,
+          "correlation": 1.585,
+          "total": 72.906
+        }
+      ],
+      "mean": {
+        "profile": 13.67,
+        "preparation": 10.836,
+        "regression": 10.571,
+        "classification": 13.598,
+        "kmeans": 18.944,
+        "fpgrowth": 5.488,
+        "correlation": 1.705,
+        "total": 74.879,
+        "wall": 78.13
+      },
+      "speedup": {
+        "profile": 1.484,
+        "preparation": 1.635,
+        "regression": 1.543,
+        "classification": 1.62,
+        "kmeans": 1.829,
+        "fpgrowth": 1.767,
+        "correlation": 1.567,
+        "total": 1.649
+      },
+      "efficiency": {
+        "profile": 0.742,
+        "preparation": 0.818,
+        "regression": 0.771,
+        "classification": 0.81,
+        "kmeans": 0.914,
+        "fpgrowth": 0.883,
+        "correlation": 0.783,
+        "total": 0.825
+      }
+    },
+    {
+      "n": 4,
+      "runs": [
+        {
+          "wall": 61.22,
+          "profile": 11.769,
+          "preparation": 7.714,
+          "regression": 7.911,
+          "classification": 10.931,
+          "kmeans": 14.068,
+          "fpgrowth": 4.089,
+          "correlation": 1.198,
+          "total": 57.75
+        },
+        {
+          "wall": 63.89,
+          "profile": 11.872,
+          "preparation": 8.298,
+          "regression": 7.84,
+          "classification": 11.752,
+          "kmeans": 14.629,
+          "fpgrowth": 4.32,
+          "correlation": 1.262,
+          "total": 60.04
+        },
+        {
+          "wall": 64.47,
+          "profile": 12.531,
+          "preparation": 8.062,
+          "regression": 8.519,
+          "classification": 11.756,
+          "kmeans": 14.581,
+          "fpgrowth": 4.377,
+          "correlation": 1.435,
+          "total": 61.352
+        }
+      ],
+      "mean": {
+        "profile": 12.057,
+        "preparation": 8.025,
+        "regression": 8.09,
+        "classification": 11.48,
+        "kmeans": 14.426,
+        "fpgrowth": 4.262,
+        "correlation": 1.298,
+        "total": 59.714,
+        "wall": 63.193
+      },
+      "speedup": {
+        "profile": 1.682,
+        "preparation": 2.208,
+        "regression": 2.016,
+        "classification": 1.919,
+        "kmeans": 2.402,
+        "fpgrowth": 2.275,
+        "correlation": 2.059,
+        "total": 2.067
+      },
+      "efficiency": {
+        "profile": 0.42,
+        "preparation": 0.552,
+        "regression": 0.504,
+        "classification": 0.48,
+        "kmeans": 0.601,
+        "fpgrowth": 0.569,
+        "correlation": 0.515,
+        "total": 0.517
+      }
+    },
+    {
+      "n": 8,
+      "runs": [
+        {
+          "wall": 68.04,
+          "profile": 13.846,
+          "preparation": 8.207,
+          "regression": 8.342,
+          "classification": 12.433,
+          "kmeans": 15.354,
+          "fpgrowth": 5.136,
+          "correlation": 1.185,
+          "total": 64.572
+        },
+        {
+          "wall": 74.17,
+          "profile": 15.652,
+          "preparation": 9.772,
+          "regression": 9.45,
+          "classification": 12.778,
+          "kmeans": 16.239,
+          "fpgrowth": 5.478,
+          "correlation": 1.342,
+          "total": 70.786
+        },
+        {
+          "wall": 71.77,
+          "profile": 13.802,
+          "preparation": 9.904,
+          "regression": 8.622,
+          "classification": 12.832,
+          "kmeans": 16.094,
+          "fpgrowth": 5.225,
+          "correlation": 1.661,
+          "total": 68.213
+        }
+      ],
+      "mean": {
+        "profile": 14.433,
+        "preparation": 9.294,
+        "regression": 8.805,
+        "classification": 12.681,
+        "kmeans": 15.896,
+        "fpgrowth": 5.28,
+        "correlation": 1.396,
+        "total": 67.857,
+        "wall": 71.327
+      },
+      "speedup": {
+        "profile": 1.405,
+        "preparation": 1.906,
+        "regression": 1.852,
+        "classification": 1.737,
+        "kmeans": 2.18,
+        "fpgrowth": 1.837,
+        "correlation": 1.914,
+        "total": 1.819
+      },
+      "efficiency": {
+        "profile": 0.176,
+        "preparation": 0.238,
+        "regression": 0.232,
+        "classification": 0.217,
+        "kmeans": 0.273,
+        "fpgrowth": 0.23,
+        "correlation": 0.239,
+        "total": 0.227
+      }
+    }
+  ]
+}

@@ -15,4 +15,4 @@ JOB_SCRIPT = os.getenv("JOB_SCRIPT", os.path.join(os.path.dirname(__file__), "..
 ADMIN_USER = os.getenv("APP_USER", "admin")
 ADMIN_PASS = os.getenv("APP_PASS", "change-me")
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret")
-ALLOWED_EXT = {"csv", "json", "parquet", "txt"}
+ALLOWED_EXT = {"csv", "json", "parquet"}

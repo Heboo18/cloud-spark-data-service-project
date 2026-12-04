@@ -11,19 +11,29 @@ The Islamic University of Gaza. Instructor: Dr. Rebhi S. Baraka.
 | _(to be added)_ | |
 | _(to be added)_ | |
 
-A web service where a user uploads a dataset (CSV / JSON / Parquet / TXT), and the
-dataset is processed in parallel by **Apache Spark on Google Cloud Dataproc**:
-descriptive statistics + four Spark MLlib tasks (Linear Regression, K-Means,
-Logistic Regression, FP-Growth). Results are stored in **Cloud Storage**, job/dataset
-metadata in **Firestore (NoSQL)**, and the web UI runs on **Cloud Run**.
+A web service where a user uploads a dataset (CSV / JSON / Parquet), inspects it, chooses
+data preparation operations and analytics tasks, and submits a job that is executed in
+parallel by **Apache Spark on Google Cloud Dataproc**. Outputs are saved in **Cloud
+Storage**, dataset/job metadata in **Firestore (NoSQL)**, and the web UI runs on **Cloud Run**.
+
+## Features
+
+| Spec | Feature |
+|---|---|
+| 2.1 | Upload CSV, JSON (one record per line) or Parquet; format, size, columns and a preview are shown right away |
+| 2.2 | Datasets in Cloud Storage; the Spark job reads them from `gs://` and writes all outputs to `gs://<bucket>/results/<job>/` |
+| 2.3 | Job status QUEUED → RUNNING → COMPLETED / FAILED, submitted/started/finished time, duration, error message, job history |
+| 2.4 | Spark data measures (rows, columns, types, missing count and %, distinct, duplicates, min, max, mean, median, std, size) before and after preparation; operations: fill missing (mean/median), drop missing, remove duplicates, filter (Spark SQL), rename columns; prepared data saved as Parquet |
+| 2.5 | Linear Regression and Logistic Regression (supervised), K-Means (unsupervised), FP-Growth association rules, correlation analysis; every task saved as `task_<name>.json` |
+| 3 | `benchmark/run_benchmark.py`: 1/2/4/8 workers, 3 runs each, speedup and efficiency per task |
 
 ```
-app/            Flask web app (UI, upload, job submission, results)
+app/            Flask web app (UI, upload, job form, monitoring, results)
 spark_jobs/     analyze.py – the distributed PySpark job
-benchmark/      run_benchmark.py – 1/2/4/8 machine timing, speedup, efficiency
+benchmark/      run_benchmark.py, plot_results.py, results/
 deploy/         deploy_gcp.sh, resize_cluster.sh
-data/           generate_dataset.py + sample_customers.csv (20k rows)
-docs/           make_diagrams.py + img/ (report figures and screenshots)
+data/           generate_dataset.py + sample_customers.csv (20,100 rows)
+docs/           Project_Report.docx, build_report.py, make_diagrams.py, img/
 Dockerfile      container for Cloud Run
 ```
 
@@ -38,12 +48,13 @@ APP_PASS=test123 SPARK_MASTER='local[4]' python -m app.main
 # open http://localhost:8080  (user: admin / password: test123)
 ```
 
-Upload `data/sample_customers.csv` and press **Run Spark analysis**.
+Upload `data/sample_customers.csv`, choose the operations and press **Submit Spark job**.
 
 Run the Spark job directly:
 
 ```bash
-spark-submit --master 'local[4]' spark_jobs/analyze.py --input data/sample_customers.csv --output out.json
+spark-submit --master 'local[4]' spark_jobs/analyze.py --input data/sample_customers.csv \
+  --output out --prep fill_missing,drop_duplicates --tasks regression,classification,kmeans,fpgrowth,correlation
 ```
 
 ## Deploy on Google Cloud
@@ -53,24 +64,30 @@ export GCP_PROJECT=your-project-id APP_PASS=your-password WORKERS=2
 ./deploy/deploy_gcp.sh          # prints the public Cloud Run URL at the end
 ```
 
-The script enables the APIs, creates the bucket, Firestore DB, a Dataproc cluster
-and deploys the web app to Cloud Run.
+The script enables the APIs, creates the bucket, the Firestore database, a Dataproc
+cluster (n2-standard-2 machines) and deploys the web app to Cloud Run.
 
-## Performance experiment (1, 2, 4, 8 machines)
+## Performance experiment (1, 2, 4, 8 workers)
 
 ```bash
 python data/generate_dataset.py --rows 2000000 --out customers_2M.csv
-# local mode (each machine = 1 executor core)
-python benchmark/run_benchmark.py --input customers_2M.csv --mode local
-# on Dataproc: upload the file to the bucket, resize the cluster to n workers
-# (./deploy/resize_cluster.sh n) and run with --mode dataproc --sizes n
+gcloud storage cp customers_2M.csv gs://$GCS_BUCKET/datasets/customers_2M.csv
+./deploy/resize_cluster.sh 8                     # 1 master + 8 workers = 18 vCPU
+python benchmark/run_benchmark.py --mode dataproc \
+  --input gs://$GCS_BUCKET/datasets/customers_2M.csv --out-prefix gs://$GCS_BUCKET/benchmark \
+  --executor-cores 2 --executor-memory 5g
+python benchmark/plot_results.py
+./deploy/resize_cluster.sh 2                     # back to the normal size
 ```
 
-Results are written to `benchmark/results/benchmark.csv`.
+With 8 workers in the cluster, each configuration n limits Spark to n executors that each
+use a whole worker (dynamic allocation off) – the "equivalent worker configuration" of the
+specification, since a Dataproc cluster cannot have fewer than 2 workers.
+`--mode local` runs the same experiment on one machine (one core = one worker).
 
-## Columns expected by the ML tasks
+## Rebuild the report
 
-The job runs on any tabular dataset (statistics always run). ML tasks use the
-numeric columns as features; defaults are `--target monthly_spend` (regression),
-`--label churn` (classification) and `--basket basket` (space-separated items for
-FP-Growth). Tasks whose column is missing are skipped.
+```bash
+python docs/make_diagrams.py
+python docs/build_report.py <unpacked-template-dir> docs/img benchmark/results/benchmark.json <summary.json of a full run>
+```

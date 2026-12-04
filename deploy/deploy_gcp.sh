@@ -6,7 +6,8 @@ set -euo pipefail
 PROJECT=${GCP_PROJECT:?set GCP_PROJECT}
 REGION=${GCP_REGION:-us-central1}
 BUCKET=${GCS_BUCKET:-${PROJECT}-spark-data}
-WORKERS=${WORKERS:-2}            # 0 = single-node, 2, 4, 8 for the experiments
+WORKERS=${WORKERS:-2}            # primary workers (Dataproc minimum is 2); use 8 for the experiment
+MACHINE=${MACHINE:-n2-standard-2}  # 2 vCPU / 8 GB per node; 1 master + 8 workers = 18 vCPU (check your CPU quota)
 CLUSTER=${DATAPROC_CLUSTER:-spark-cluster}
 APP_PASS=${APP_PASS:?set APP_PASS for the web login}
 
@@ -22,11 +23,11 @@ gcloud storage cp spark_jobs/analyze.py "gs://$BUCKET/jobs/analyze.py"
 gcloud firestore databases create --location="$REGION" || true
 
 # 3) Dataproc Spark cluster
-if [ "$WORKERS" = "0" ]; then SIZE="--single-node"; else SIZE="--num-workers=$WORKERS"; fi
-gcloud dataproc clusters create "$CLUSTER" --region="$REGION" $SIZE \
-  --master-machine-type=n2-standard-4 --worker-machine-type=n2-standard-4 \
+gcloud dataproc clusters create "$CLUSTER" --region="$REGION" --num-workers="$WORKERS" \
+  --master-machine-type="$MACHINE" --worker-machine-type="$MACHINE" \
+  --master-boot-disk-size=50GB --worker-boot-disk-size=50GB \
   --image-version=2.2-debian12 --max-idle=30m \
-  --optional-components=JUPYTER --enable-component-gateway || true
+  --enable-component-gateway || true
 
 # 4) Web front-end on Cloud Run
 gcloud run deploy cloud-spark-analytics --source . --region="$REGION" \

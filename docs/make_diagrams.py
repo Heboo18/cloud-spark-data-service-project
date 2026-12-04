@@ -57,44 +57,46 @@ def architecture():
 
 
 def pipeline():
-    steps = ["Read dataset\nfrom GCS\n(CSV/JSON/Parquet)", "Cache DataFrame\n(partitioned\nacross executors)",
-             "Descriptive stats\ncount, nulls, min,\nmax, mean, std,\nquartiles, top-k",
-             "Feature pipeline\nImputer →\nVectorAssembler →\nStandardScaler",
-             "80/20 split"]
+    steps = ["Read dataset\nfrom GCS\n(CSV/JSON/Parquet)\n+ cache",
+             "Profile data\nrows, types,\nmissing %, distinct,\nmin/max/mean/median",
+             "Preparation\n(user selected)\nfill/drop missing,\nduplicates, filter,\nrename",
+             "Profile again\n+ save prepared\ndata (Parquet)",
+             "Feature pipeline\nImputer →\nVectorAssembler →\nStandardScaler"]
     fig, ax = plt.subplots(figsize=(12, 5.2)); ax.set_xlim(0, 12); ax.set_ylim(0, 5.2); ax.axis("off")
     for i, s in enumerate(steps):
         box(ax, 0.1 + i * 2.05, 3.2, 1.8, 1.6, s, C["run"] if i != 2 else C["gcs"], 8.8)
         if i: arrow(ax, 0.1 + i * 2.05 - 0.25, 4.0, 0.1 + i * 2.05, 4.0)
-    ml = [("Linear Regression\nRMSE, R²", 0.4), ("K-Means (k=4)\nsilhouette", 3.0),
-          ("Logistic Regression\nAUC, accuracy", 5.6), ("FP-Growth\nitemsets, rules", 8.2)]
+    ml = [("Linear Regression\nR², RMSE, MAE", 0.1), ("Logistic Regression\nAUC, accuracy", 2.5),
+          ("K-Means (k)\nsilhouette, profiles", 4.9), ("FP-Growth\nitemsets, rules", 7.3),
+          ("Correlation\nwith target", 9.7)]
     for t, x in ml:
-        box(ax, x, 1.4, 2.2, 1.0, t, C["dp"], 9)
-        arrow(ax, 9.1, 3.2, x + 1.1, 2.4)
-    box(ax, 3.5, 0.05, 5.0, 0.8, "Results JSON (+ stage timings) → Cloud Storage → Web UI", C["fs"], 9.5, True)
+        box(ax, x, 1.4, 2.1, 1.0, t, C["dp"], 8.8)
+        arrow(ax, 9.1, 3.2, x + 1.05, 2.4)
+    box(ax, 2.8, 0.05, 6.4, 0.8, "task_<name>.json + data_summary.json + summary.json (timings) → Cloud Storage → Web UI", C["fs"], 9, True)
     for t, x in ml:
-        arrow(ax, x + 1.1, 1.4, 6.0, 0.85)
+        arrow(ax, x + 1.05, 1.4, 6.0, 0.85)
     fig.tight_layout(); fig.savefig(f"{OUT}/pipeline.png", dpi=170); plt.close(fig)
 
 
 def datamodel():
-    fig, ax = plt.subplots(figsize=(11, 4.6)); ax.set_xlim(0, 11); ax.set_ylim(0, 4.6); ax.axis("off")
-    def coll(x, title, fields, color):
+    fig, ax = plt.subplots(figsize=(12.5, 4.6)); ax.set_xlim(0, 12.5); ax.set_ylim(0, 4.6); ax.axis("off")
+    def coll(x, title, fields, color, w=3.2):
         h = 0.36 * (len(fields) + 1)
         y = 4.3 - h
-        ax.add_patch(FancyBboxPatch((x, y), 3.2, h, boxstyle="round,pad=0.02", fc=color, ec=C["edge"]))
-        ax.text(x + 1.6, 4.3 - 0.2, title, ha="center", va="center", fontweight="bold")
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02", fc=color, ec=C["edge"]))
+        ax.text(x + w / 2, 4.3 - 0.2, title, ha="center", va="center", fontweight="bold")
         for i, f in enumerate(fields):
             ax.text(x + 0.15, 4.3 - 0.55 - i * 0.36, f, va="center", fontsize=8.8, family="monospace")
         return y
-    coll(0.2, "datasets/{datasetId}", ["id: string", "name: string", "path: gs://…", "format: csv|json|…",
-                                        "size_bytes: int", "uploaded_at: timestamp"], C["fs"])
-    coll(3.9, "jobs/{jobId}", ["dataset_id: string (ref)", "dataset_name: string", "status: SUBMITTED|",
-                               "   RUNNING|DONE|FAILED", "cluster: string", "submitted_at / finished_at",
-                               "result_key: results/…json", "error: string"], C["fs"])
-    coll(7.6, "Cloud Storage bucket", ["datasets/{id}/{file}", "results/{jobId}.json", "jobs/analyze.py"], C["gcs"])
+    coll(0.2, "datasets/{datasetId}", ["id: string", "name: string", "path: gs://…", "format: csv|json|parquet",
+                                        "size_bytes: int", "columns: [string]", "preview: [[…]]", "uploaded_at: timestamp"], C["fs"])
+    coll(3.9, "jobs/{jobId}", ["dataset_id: string (ref)", "dataset_name: string", "status: QUEUED|RUNNING|",
+                               "   COMPLETED|FAILED", "params: {prep, tasks, k…}", "cluster: string",
+                               "submitted/started/finished_at", "result_prefix: results/{jobId}", "error: string"], C["fs"])
+    coll(8.1, "Cloud Storage bucket", ["datasets/{id}/{file}", "results/{jobId}/summary.json", "results/{jobId}/data_summary.json", "results/{jobId}/task_*.json", "results/{jobId}/prepared_data.parquet", "jobs/analyze.py"], C["gcs"], 4.2)
     arrow(ax, 3.9, 3.6, 3.4, 3.6, "1 : N", off=(0, 0.12))
-    arrow(ax, 7.1, 2.3, 7.6, 3.2, "result_key", off=(0.1, -0.1))
-    ax.text(5.5, 0.35, "datasets.path and jobs.result_key point to objects in the Cloud Storage bucket", ha="center", fontsize=9, style="italic")
+    arrow(ax, 7.1, 2.3, 8.1, 3.0, "")
+    ax.text(6.25, 0.35, "datasets.path and jobs.result_prefix point to objects in the Cloud Storage bucket", ha="center", fontsize=9, style="italic")
     fig.tight_layout(); fig.savefig(f"{OUT}/datamodel.png", dpi=170); plt.close(fig)
 
 
@@ -105,10 +107,11 @@ def sequence():
     for a, x in zip(actors, xs):
         box(ax, x - 0.8, 5.6, 1.6, 0.7, a, C["run"], 9.5, True)
         ax.plot([x, x], [0.2, 5.6], color="#C084FC", ls="--", lw=1)
-    msgs = [(0, 1, "1. login + upload file"), (1, 2, "2. store dataset"), (1, 3, "3. save dataset metadata"),
-            (0, 1, "4. Run Spark analysis"), (1, 4, "5. submit PySpark job"), (1, 3, "6. job status = RUNNING"),
-            (4, 2, "7. read data, write results JSON"), (1, 4, "8. poll job state → DONE"),
-            (1, 3, "9. job status = DONE"), (1, 2, "10. read results"), (1, 0, "11. dashboard + download")]
+    msgs = [(0, 1, "1. login + upload file"), (1, 2, "2. store dataset"), (1, 3, "3. save metadata + preview"),
+            (0, 1, "4. choose preparation + tasks, submit"), (1, 4, "5. submit PySpark job (Jobs API)"),
+            (1, 3, "6. job status = QUEUED"), (4, 2, "7. read data; write prepared data + task results"),
+            (1, 4, "8. poll state → RUNNING → DONE"), (1, 3, "9. status = COMPLETED, times"),
+            (1, 2, "10. read summary.json"), (1, 0, "11. results page + downloads")]
     y = 5.25
     for a, b, t in msgs:
         arrow(ax, xs[a], y, xs[b], y)
@@ -122,14 +125,15 @@ def usecase():
     ax.text(0.9, 2.2, "☺", fontsize=40, ha="center"); ax.text(0.9, 1.6, "Analyst", ha="center", fontweight="bold")
     ax.add_patch(FancyBboxPatch((2.4, 0.2), 7.3, 4.6, boxstyle="round,pad=0.02", fc="#FDF4FF", ec=C["edge"]))
     ax.text(6.05, 4.55, "Cloud Spark Analytics", ha="center", fontweight="bold")
-    ucs = ["UC1 Sign in", "UC2 Upload dataset", "UC3 List datasets", "UC4 Run Spark analysis",
-           "UC5 Track job status", "UC6 View statistics & ML results", "UC7 Download results (JSON)"]
+    ucs = ["UC1 Sign in", "UC2 Upload & inspect dataset", "UC3 Choose data preparation",
+           "UC4 Choose analytics / ML tasks & submit", "UC5 Monitor job status",
+           "UC6 Review job history", "UC7 View data measures & results", "UC8 Download outputs"]
     from matplotlib.patches import Ellipse
     for i, u in enumerate(ucs):
-        x, y = 6.05, 4.0 - i * 0.6
-        ax.add_patch(Ellipse((x, y), 3.6, 0.5, fc=C["run"], ec=C["edge"]))
+        x, y = 6.05, 4.1 - i * 0.53
+        ax.add_patch(Ellipse((x, y), 4.2, 0.45, fc=C["run"], ec=C["edge"]))
         ax.text(x, y, u, ha="center", va="center", fontsize=9)
-        ax.plot([1.2, x - 1.8], [2.4, y], color=C["edge"], lw=0.8)
+        ax.plot([1.2, x - 2.1], [2.4, y], color=C["edge"], lw=0.8)
     fig.tight_layout(); fig.savefig(f"{OUT}/usecase.png", dpi=170); plt.close(fig)
 
 

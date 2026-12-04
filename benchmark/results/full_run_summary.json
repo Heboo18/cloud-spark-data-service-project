@@ -1,0 +1,577 @@
+{
+  "input": "/tmp/claude-0/s/241533802394/scratchpad/customers_2M.csv",
+  "master": "local[1]",
+  "parallelism": 1,
+  "parameters": {
+    "input": "/tmp/claude-0/s/241533802394/scratchpad/customers_2M.csv",
+    "output": "/tmp/claude-0/s/241533802394/scratchpad/bench_runs/n1_r0",
+    "prep": "fill_missing,drop_duplicates",
+    "fill_strategy": "mean",
+    "filter": "",
+    "rename": "",
+    "tasks": "regression,classification,kmeans,fpgrowth,correlation",
+    "target": "monthly_spend",
+    "label": "churn",
+    "basket": "basket",
+    "k": 4,
+    "min_support": 0.05,
+    "no_save_prepared": true
+  },
+  "data_before": {
+    "rows": 2010000,
+    "columns": 9,
+    "duplicates": 10000,
+    "column_info": {
+      "customer_id": {
+        "type": "int",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "distinct": 1903054,
+        "min": 1.0,
+        "max": 2000000.0,
+        "mean": 1000041.7277,
+        "std": 577334.8118,
+        "median": 980842.0
+      },
+      "age": {
+        "type": "int",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "distinct": 57,
+        "min": 18.0,
+        "max": 74.0,
+        "mean": 45.9914,
+        "std": 16.4468,
+        "median": 46.0
+      },
+      "income": {
+        "type": "double",
+        "missing": 20048,
+        "missing_pct": 1.0,
+        "distinct": 281751,
+        "min": 200.0,
+        "max": 4687.1,
+        "mean": 1503.8981,
+        "std": 591.6392,
+        "median": 1490.68
+      },
+      "visits": {
+        "type": "double",
+        "missing": 20092,
+        "missing_pct": 1.0,
+        "distinct": 24,
+        "min": 0.0,
+        "max": 22.0,
+        "mean": 6.0014,
+        "std": 2.4488,
+        "median": 6.0
+      },
+      "tenure_months": {
+        "type": "int",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "distinct": 119,
+        "min": 1.0,
+        "max": 119.0,
+        "mean": 59.9824,
+        "std": 34.3295,
+        "median": 60.0
+      },
+      "city": {
+        "type": "string",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "distinct": 5
+      },
+      "monthly_spend": {
+        "type": "double",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "distinct": 38599,
+        "min": -30.0,
+        "max": 559.13,
+        "mean": 221.3213,
+        "std": 59.9386,
+        "median": 220.71
+      },
+      "churn": {
+        "type": "int",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "distinct": 2,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.0849,
+        "std": 0.2787,
+        "median": 0.0
+      },
+      "basket": {
+        "type": "string",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "distinct": 751
+      }
+    },
+    "size_bytes": 123881413
+  },
+  "preparation": {
+    "operations": [
+      "Filled missing numeric values with the column mean; missing text with 'unknown'",
+      "Removed duplicate records"
+    ],
+    "rows_before": 2010000,
+    "rows_after": 2000000,
+    "rows_removed": 10000
+  },
+  "data_after": {
+    "rows": 2000000,
+    "columns": 9,
+    "duplicates": 0,
+    "column_info": {
+      "customer_id": {
+        "type": "int",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "distinct": 1903054,
+        "min": 1.0,
+        "max": 2000000.0,
+        "mean": 1000000.5,
+        "std": 577350.4135,
+        "median": 995318.0
+      },
+      "age": {
+        "type": "int",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "distinct": 57,
+        "min": 18.0,
+        "max": 74.0,
+        "mean": 45.9911,
+        "std": 16.4463,
+        "median": 46.0
+      },
+      "income": {
+        "type": "double",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "distinct": 281751,
+        "min": 200.0,
+        "max": 4687.1,
+        "mean": 1503.882,
+        "std": 588.6585,
+        "median": 1503.898113185674
+      },
+      "visits": {
+        "type": "double",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "distinct": 25,
+        "min": 0.0,
+        "max": 22.0,
+        "mean": 6.0014,
+        "std": 2.4365,
+        "median": 6.0
+      },
+      "tenure_months": {
+        "type": "int",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "distinct": 119,
+        "min": 1.0,
+        "max": 119.0,
+        "mean": 59.9826,
+        "std": 34.3291,
+        "median": 60.0
+      },
+      "city": {
+        "type": "string",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "distinct": 5
+      },
+      "monthly_spend": {
+        "type": "double",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "distinct": 38599,
+        "min": -30.0,
+        "max": 559.13,
+        "mean": 221.32,
+        "std": 59.9341,
+        "median": 220.56
+      },
+      "churn": {
+        "type": "int",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "distinct": 2,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.0849,
+        "std": 0.2787,
+        "median": 0.0
+      },
+      "basket": {
+        "type": "string",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "distinct": 751
+      }
+    }
+  },
+  "tasks": {
+    "regression": {
+      "algorithm": "Linear Regression (Spark MLlib)",
+      "type": "supervised",
+      "target": "monthly_spend",
+      "features": [
+        "age",
+        "income",
+        "visits",
+        "tenure_months"
+      ],
+      "coefficients": {
+        "age": -0.018,
+        "income": 47.0651,
+        "visits": 23.1545,
+        "tenure_months": 13.7167
+      },
+      "intercept": 20.1107,
+      "rmse": 25.5927,
+      "mae": 20.2857,
+      "r2": 0.8172,
+      "sample_predictions": [
+        {
+          "actual": 171.73,
+          "predicted": 160.75
+        },
+        {
+          "actual": 228.0,
+          "predicted": 238.59
+        },
+        {
+          "actual": 232.76,
+          "predicted": 208.46
+        },
+        {
+          "actual": 107.52,
+          "predicted": 127.19
+        },
+        {
+          "actual": 226.71,
+          "predicted": 229.1
+        },
+        {
+          "actual": 185.83,
+          "predicted": 190.35
+        },
+        {
+          "actual": 260.66,
+          "predicted": 210.39
+        },
+        {
+          "actual": 263.01,
+          "predicted": 259.42
+        },
+        {
+          "actual": 201.22,
+          "predicted": 193.13
+        },
+        {
+          "actual": 299.07,
+          "predicted": 266.8
+        }
+      ],
+      "time_sec": 16.608
+    },
+    "classification": {
+      "algorithm": "Logistic Regression (Spark MLlib)",
+      "type": "supervised",
+      "label": "churn",
+      "features": [
+        "age",
+        "income",
+        "visits",
+        "tenure_months"
+      ],
+      "auc": 0.7144,
+      "accuracy": 0.9157,
+      "confusion_matrix": [
+        {
+          "actual": 0.0,
+          "predicted": 0.0,
+          "count": 366590
+        },
+        {
+          "actual": 1.0,
+          "predicted": 0.0,
+          "count": 33781
+        },
+        {
+          "actual": 1.0,
+          "predicted": 1.0,
+          "count": 126
+        }
+      ],
+      "time_sec": 22.741
+    },
+    "kmeans": {
+      "algorithm": "K-Means (Spark MLlib)",
+      "type": "unsupervised",
+      "k": 4,
+      "features": [
+        "age",
+        "income",
+        "visits",
+        "tenure_months"
+      ],
+      "silhouette": 0.3002,
+      "cluster_sizes": {
+        "0": 485761,
+        "1": 509200,
+        "2": 508076,
+        "3": 496963
+      },
+      "cluster_profiles": [
+        {
+          "prediction": 0,
+          "age": 35.0,
+          "income": 1926.46,
+          "visits": 5.99,
+          "tenure_months": 86.6
+        },
+        {
+          "prediction": 1,
+          "age": 31.89,
+          "income": 1231.21,
+          "visits": 6.0,
+          "tenure_months": 34.1
+        },
+        {
+          "prediction": 2,
+          "age": 60.02,
+          "income": 1750.45,
+          "visits": 6.0,
+          "tenure_months": 33.0
+        },
+        {
+          "prediction": 3,
+          "age": 56.84,
+          "income": 1118.13,
+          "visits": 6.01,
+          "tenure_months": 88.07
+        }
+      ],
+      "time_sec": 34.623
+    },
+    "fpgrowth": {
+      "algorithm": "FP-Growth (Spark MLlib)",
+      "type": "association rules",
+      "min_support": 0.05,
+      "min_confidence": 0.3,
+      "frequent_itemsets": [
+        {
+          "items": [
+            "milk"
+          ],
+          "freq": 601021
+        },
+        {
+          "items": [
+            "sugar"
+          ],
+          "freq": 569879
+        },
+        {
+          "items": [
+            "apples"
+          ],
+          "freq": 374702
+        },
+        {
+          "items": [
+            "tomatoes"
+          ],
+          "freq": 374360
+        },
+        {
+          "items": [
+            "eggs"
+          ],
+          "freq": 374311
+        },
+        {
+          "items": [
+            "coffee"
+          ],
+          "freq": 374194
+        },
+        {
+          "items": [
+            "cheese"
+          ],
+          "freq": 374072
+        },
+        {
+          "items": [
+            "bread"
+          ],
+          "freq": 374008
+        },
+        {
+          "items": [
+            "pasta"
+          ],
+          "freq": 373749
+        },
+        {
+          "items": [
+            "juice"
+          ],
+          "freq": 373686
+        }
+      ],
+      "rules": [
+        {
+          "if": [
+            "bread"
+          ],
+          "then": [
+            "milk"
+          ],
+          "confidence": 0.74,
+          "lift": 2.462
+        },
+        {
+          "if": [
+            "coffee"
+          ],
+          "then": [
+            "sugar"
+          ],
+          "confidence": 0.654,
+          "lift": 2.295
+        },
+        {
+          "if": [
+            "milk"
+          ],
+          "then": [
+            "bread"
+          ],
+          "confidence": 0.46,
+          "lift": 2.462
+        },
+        {
+          "if": [
+            "sugar"
+          ],
+          "then": [
+            "coffee"
+          ],
+          "confidence": 0.429,
+          "lift": 2.295
+        }
+      ],
+      "time_sec": 9.318
+    },
+    "correlation": {
+      "algorithm": "Pearson correlation (Spark MLlib Statistics)",
+      "type": "feature analysis",
+      "target": "monthly_spend",
+      "correlation_with_target": [
+        {
+          "feature": "income",
+          "correlation": 0.7852
+        },
+        {
+          "feature": "visits",
+          "correlation": 0.3865
+        },
+        {
+          "feature": "tenure_months",
+          "correlation": 0.2285
+        },
+        {
+          "feature": "churn",
+          "correlation": -0.1077
+        },
+        {
+          "feature": "age",
+          "correlation": 0.0004
+        }
+      ],
+      "matrix": {
+        "columns": [
+          "age",
+          "income",
+          "visits",
+          "tenure_months",
+          "monthly_spend",
+          "churn"
+        ],
+        "values": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.001,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.001,
+            0.785,
+            -0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.001,
+            0.386,
+            -0.181
+          ],
+          [
+            0.001,
+            -0.001,
+            0.001,
+            1.0,
+            0.229,
+            -0.164
+          ],
+          [
+            0.0,
+            0.785,
+            0.386,
+            0.229,
+            1.0,
+            -0.108
+          ],
+          [
+            0.0,
+            -0.0,
+            -0.181,
+            -0.164,
+            -0.108,
+            1.0
+          ]
+        ]
+      },
+      "time_sec": 2.498
+    }
+  },
+  "timings_sec": {
+    "profile": 20.291,
+    "preparation": 16.963,
+    "regression": 16.608,
+    "classification": 22.741,
+    "kmeans": 34.623,
+    "fpgrowth": 9.318,
+    "correlation": 2.498,
+    "total": 123.118
+  }
+}

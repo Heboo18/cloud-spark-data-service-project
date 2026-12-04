@@ -17,6 +17,7 @@ class Storage:
             os.makedirs(config.LOCAL_DIR, exist_ok=True)
 
     def uri(self, key):
+        """Full address of an object, as Spark needs it (gs://... or a local path)."""
         if config.MODE == "cloud":
             return f"gs://{config.BUCKET}/{key}"
         return os.path.abspath(os.path.join(config.LOCAL_DIR, key))
@@ -27,18 +28,25 @@ class Storage:
         else:
             path = self.uri(key)
             os.makedirs(os.path.dirname(path), exist_ok=True)
-            fileobj.save(path) if hasattr(fileobj, "save") else open(path, "wb").write(fileobj.read())
+            fileobj.save(path)
         return self.uri(key)
 
-    def read_json(self, key):
+    def read_bytes(self, key, limit=None):
+        """Whole object, or only the first `limit` bytes (used for the upload preview)."""
+        if config.MODE == "cloud":
+            blob = self.bucket.blob(key)
+            if not blob.exists():
+                return None
+            return blob.download_as_bytes(start=0, end=limit - 1) if limit else blob.download_as_bytes()
         try:
-            if config.MODE == "cloud":
-                blob = self.bucket.blob(key)
-                return json.loads(blob.download_as_text()) if blob.exists() else None
-            with open(self.uri(key)) as f:
-                return json.load(f)
+            with open(self.uri(key), "rb") as f:
+                return f.read(limit) if limit else f.read()
         except FileNotFoundError:
             return None
+
+    def read_json(self, key):
+        data = self.read_bytes(key)
+        return json.loads(data) if data else None
 
     def size(self, key):
         if config.MODE == "cloud":
