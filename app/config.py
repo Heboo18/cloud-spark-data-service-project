@@ -1,3 +1,5 @@
+# Author: Heba Abu Al-Laban (220203135) - Faculty of IT, Islamic University of Gaza
+# Course: Cloud and Distributed Systems (SICT 4313), Dr. Rebhi S. Baraka
 import os
 
 # MODE=cloud -> Google Cloud Storage + Firestore + Dataproc

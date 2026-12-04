@@ -1,4 +1,8 @@
-"""Object storage abstraction: Google Cloud Storage (cloud) or local folder (dev)."""
+"""Object storage abstraction: Google Cloud Storage (cloud) or local folder (dev).
+
+Author: Heba Abu Al-Laban (220203135) - Faculty of IT, Islamic University of Gaza
+Course: Cloud and Distributed Systems (SICT 4313), Dr. Rebhi S. Baraka
+"""
 import json
 import os
 from . import config

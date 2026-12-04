@@ -4,6 +4,9 @@ Collections:
   datasets/{id}: name, path, size_bytes, format, uploaded_at
   jobs/{id}:     dataset_id, status (SUBMITTED|RUNNING|DONE|FAILED), cluster,
                  submitted_at, finished_at, result_path, dataproc_job_id
+
+Author: Heba Abu Al-Laban (220203135) - Faculty of IT, Islamic University of Gaza
+Course: Cloud and Distributed Systems (SICT 4313), Dr. Rebhi S. Baraka
 """
 import json
 import os

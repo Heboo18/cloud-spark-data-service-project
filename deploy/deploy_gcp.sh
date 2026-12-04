@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Author: Heba Abu Al-Laban (220203135) - Faculty of IT, Islamic University of Gaza
 # One-time deployment of Cloud Spark Analytics on Google Cloud Platform.
 # Prereqs: gcloud CLI logged in (gcloud auth login) and a billing-enabled project.
 set -euo pipefail

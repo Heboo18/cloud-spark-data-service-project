@@ -1,6 +1,15 @@
 # Cloud Spark Analytics – Cloud-Based Parallel Data Processing Service
 
-SICT 4313 Cloud and Distributed Systems project (IUG).
+SICT 4313 Cloud and Distributed Systems project, Faculty of Information Technology,
+The Islamic University of Gaza. Instructor: Dr. Rebhi S. Baraka.
+
+**Team**
+
+| Name | Student ID |
+|---|---|
+| Heba Abu Al-Laban | 220203135 |
+| _(to be added)_ | |
+| _(to be added)_ | |
 
 A web service where a user uploads a dataset (CSV / JSON / Parquet / TXT), and the
 dataset is processed in parallel by **Apache Spark on Google Cloud Dataproc**:

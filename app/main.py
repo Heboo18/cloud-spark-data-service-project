@@ -1,4 +1,8 @@
-"""Flask web front-end: upload datasets, launch Spark jobs, view/download results."""
+"""Flask web front-end: upload datasets, launch Spark jobs, view/download results.
+
+Author: Heba Abu Al-Laban (220203135) - Faculty of IT, Islamic University of Gaza
+Course: Cloud and Distributed Systems (SICT 4313), Dr. Rebhi S. Baraka
+"""
 import json
 import os
 import uuid

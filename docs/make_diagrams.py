@@ -1,4 +1,8 @@
-"""Draws the report diagrams with matplotlib."""
+"""Draws the report diagrams with matplotlib.
+
+Author: Heba Abu Al-Laban (220203135) - Faculty of IT, Islamic University of Gaza
+Course: Cloud and Distributed Systems (SICT 4313), Dr. Rebhi S. Baraka
+"""
 import os
 import matplotlib
 matplotlib.use("Agg")

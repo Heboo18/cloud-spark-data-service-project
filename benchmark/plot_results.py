@@ -1,4 +1,8 @@
-"""Plots execution time, speedup and efficiency from benchmark/results/benchmark.json."""
+"""Plots execution time, speedup and efficiency from benchmark/results/benchmark.json.
+
+Author: Heba Abu Al-Laban (220203135) - Faculty of IT, Islamic University of Gaza
+Course: Cloud and Distributed Systems (SICT 4313), Dr. Rebhi S. Baraka
+"""
 import json, os, sys
 import matplotlib
 matplotlib.use("Agg")

@@ -7,6 +7,9 @@ Local (development) mode – each "machine" is one Spark executor core:
 Dataproc mode – resizes the cluster to n workers (n=1 is a single-node cluster
 is approximated by 2 workers with spark.executor.instances=1) and submits the job:
   python benchmark/run_benchmark.py --input gs://BUCKET/datasets/customers.csv --mode dataproc
+
+Author: Heba Abu Al-Laban (220203135) - Faculty of IT, Islamic University of Gaza
+Course: Cloud and Distributed Systems (SICT 4313), Dr. Rebhi S. Baraka
 """
 import argparse
 import csv

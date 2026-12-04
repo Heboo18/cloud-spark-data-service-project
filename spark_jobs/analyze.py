@@ -11,6 +11,9 @@ Results are written as one JSON document to the output path and the elapsed
 time of every stage is recorded so that speedup/efficiency can be computed.
 
 spark-submit analyze.py --input gs://bucket/datasets/x.csv --output gs://bucket/results/<job>.json
+
+Author: Heba Abu Al-Laban (220203135) - Faculty of IT, Islamic University of Gaza
+Course: Cloud and Distributed Systems (SICT 4313), Dr. Rebhi S. Baraka
 """
 import argparse
 import json

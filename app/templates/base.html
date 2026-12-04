@@ -20,8 +20,11 @@
  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
  .kpi{background:linear-gradient(135deg,#F3E8FF,#FCE7F3);border-radius:10px;padding:10px 12px}.kpi b{display:block;font-size:22px;color:var(--primary)}
  input[type=text],input[type=password]{padding:8px;border:1px solid #E9D5FF;border-radius:8px;width:100%;box-sizing:border-box;margin:4px 0 12px}
+ footer{text-align:center;color:#6B21A8;font-size:13px;padding:18px 0 26px}
+ footer b{color:var(--secondary)}
  input:focus{outline:2px solid var(--secondary);border-color:transparent}
 </style></head><body>
 <header><strong>Cloud Spark Analytics</strong>{% if session.user %}<span>{{ session.user }} · <a href="{{ url_for('logout') }}">Logout</a></span>{% endif %}</header>
 <main>{% with m = get_flashed_messages() %}{% for x in m %}<div class="flash">{{ x }}</div>{% endfor %}{% endwith %}
-{% block body %}{% endblock %}</main></body></html>
+{% block body %}{% endblock %}</main>
+<footer>Developed by <b>Heba Abu Al-Laban</b> (220203135) · Faculty of IT, Islamic University of Gaza · SICT 4313</footer></body></html>

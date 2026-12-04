@@ -1,5 +1,8 @@
 """Fills the course report template with the project content.
 usage: python build_report.py <unpacked_template_dir> <img_dir> <benchmark.json> <sample_result.json>
+
+Author: Heba Abu Al-Laban (220203135) - Faculty of IT, Islamic University of Gaza
+Course: Cloud and Distributed Systems (SICT 4313), Dr. Rebhi S. Baraka
 """
 import json, os, re, shutil, sys
 from xml.sax.saxutils import escape
@@ -434,6 +437,18 @@ refs = [
     'Pallets Projects, "Flask documentation (3.0.x)." [Online]. Available: https://flask.palletsprojects.com/',
 ]
 refs_xml = "".join(P(f"[{i}] {r}", jc="left") for i, r in enumerate(refs, 1))
+
+# ------------------------------------------------------------------ cover: student names
+_TNR = '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
+_old_names = ('<w:r><w:rPr>' + _TNR + '</w:rPr><w:t xml:space="preserve">Student1 name (ID),        '
+              'Student2 name (ID),        Student3 name (ID)</w:t></w:r>')
+_new_names = ('<w:r><w:rPr>' + _TNR + '<w:b/></w:rPr><w:t xml:space="preserve">Heba Abu Al-Laban (220203135)</w:t></w:r>'
+              '<w:r><w:rPr>' + _TNR + '</w:rPr><w:t xml:space="preserve">,        </w:t></w:r>'
+              '<w:r><w:rPr>' + _TNR + '<w:highlight w:val="yellow"/></w:rPr><w:t xml:space="preserve">Student2 name (ID)</w:t></w:r>'
+              '<w:r><w:rPr>' + _TNR + '</w:rPr><w:t xml:space="preserve">,        </w:t></w:r>'
+              '<w:r><w:rPr>' + _TNR + '<w:highlight w:val="yellow"/></w:rPr><w:t xml:space="preserve">Student3 name (ID)</w:t></w:r>')
+assert _old_names in s
+s = s.replace(_old_names, _new_names, 1)
 
 # ------------------------------------------------------------------ splice into template
 body_start = s.index("<w:body>") + len("<w:body>")

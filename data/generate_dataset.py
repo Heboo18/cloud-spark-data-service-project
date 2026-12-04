@@ -1,6 +1,9 @@
 """Generate a synthetic retail/customer dataset used for testing and benchmarking.
 
 Usage: python data/generate_dataset.py --rows 1000000 --out data/customers.csv
+
+Author: Heba Abu Al-Laban (220203135) - Faculty of IT, Islamic University of Gaza
+Course: Cloud and Distributed Systems (SICT 4313), Dr. Rebhi S. Baraka
 """
 import argparse
 import numpy as np
