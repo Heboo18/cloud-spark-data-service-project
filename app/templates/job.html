@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block body %}
+<p><a href="{{ url_for('index') }}">&larr; Back</a></p>
+<div class="card"><h3>{{ job_id }} — {{ job.dataset_name }} <span class="st {{ job.status }}">{{ job.status }}</span></h3>
+{% if job.status in ['SUBMITTED','RUNNING'] %}<p>Spark job is running on <b>{{ job.cluster }}</b>… this page refreshes every 5 s.</p><meta http-equiv="refresh" content="5">{% endif %}
+{% if job.status=='FAILED' %}<pre style="white-space:pre-wrap">{{ job.error }}</pre>{% endif %}
+{% if r %}<a class="btn" href="{{ url_for('download', job_id=job_id) }}">Download results (JSON)</a>{% endif %}</div>
+{% if r %}{% set s = r.statistics %}
+<div class="card"><h3>Overview</h3><div class="grid">
+<div class="kpi">Rows<b>{{ '{:,}'.format(s.rows) }}</b></div><div class="kpi">Columns<b>{{ s.columns }}</b></div>
+<div class="kpi">Parallelism<b>{{ r.parallelism }}</b></div><div class="kpi">Total time<b>{{ r.timings_sec.total }} s</b></div></div></div>
+<div class="card"><h3>Descriptive statistics</h3><table><tr><th>Column</th><th>Type</th><th>Nulls</th><th>Min</th><th>Max</th><th>Mean</th><th>Std</th><th>Median</th></tr>
+{% for c, t in s.schema.items() %}{% set n = s.numeric.get(c) %}<tr><td>{{ c }}</td><td>{{ t }}</td><td>{{ s.nulls[c] }}</td>
+{% if n %}<td>{{ n.min }}</td><td>{{ n.max }}</td><td>{{ n.mean }}</td><td>{{ n.std }}</td><td>{{ n.median }}</td>{% else %}<td colspan=5>—</td>{% endif %}</tr>{% endfor %}</table></div>
+{% set m = r.ml %}
+{% if m.linear_regression %}<div class="card"><h3>Linear regression → {{ m.linear_regression.target }}</h3>
+<p>RMSE <b>{{ m.linear_regression.rmse }}</b> · R² <b>{{ m.linear_regression.r2 }}</b></p>
+<table><tr><th>Feature</th><th>Coefficient (standardized)</th></tr>{% for f in m.linear_regression.features %}<tr><td>{{ f }}</td><td>{{ m.linear_regression.coefficients[loop.index0] }}</td></tr>{% endfor %}</table></div>{% endif %}
+{% if m.kmeans %}<div class="card"><h3>K-Means clustering (k={{ m.kmeans.k }})</h3><p>Silhouette <b>{{ m.kmeans.silhouette }}</b></p>
+<table><tr><th>Cluster</th><th>Size</th></tr>{% for k,v in m.kmeans.cluster_sizes.items() %}<tr><td>{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}</table></div>{% endif %}
+{% if m.logistic_regression %}<div class="card"><h3>Logistic regression → {{ m.logistic_regression.label }}</h3>
+<p>AUC <b>{{ m.logistic_regression.auc }}</b> · Accuracy <b>{{ m.logistic_regression.accuracy }}</b></p></div>{% endif %}
+{% if m.fp_growth %}<div class="card"><h3>FP-Growth association rules</h3><table><tr><th>If</th><th>Then</th><th>Confidence</th><th>Lift</th></tr>
+{% for x in m.fp_growth.rules %}<tr><td>{{ x['if']|join(', ') }}</td><td>{{ x['then']|join(', ') }}</td><td>{{ x.confidence }}</td><td>{{ x.lift }}</td></tr>{% endfor %}</table></div>{% endif %}
+<div class="card"><h3>Stage timings (s)</h3><table>{% for k,v in r.timings_sec.items() %}<tr><td>{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}</table></div>
+{% endif %}{% endblock %}

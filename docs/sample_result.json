@@ -1,0 +1,317 @@
+{
+  "input": "/tmp/claude-0/s/241533802394/scratchpad/store2/datasets/9395f5a181/sample_customers.csv",
+  "parallelism": 4,
+  "master": "local[4]",
+  "statistics": {
+    "rows": 20000,
+    "columns": 9,
+    "schema": {
+      "customer_id": "int",
+      "age": "int",
+      "income": "double",
+      "visits": "double",
+      "tenure_months": "int",
+      "city": "string",
+      "monthly_spend": "double",
+      "churn": "int",
+      "basket": "string"
+    },
+    "nulls": {
+      "customer_id": 0,
+      "age": 0,
+      "income": 190,
+      "visits": 188,
+      "tenure_months": 0,
+      "city": 0,
+      "monthly_spend": 0,
+      "churn": 0,
+      "basket": 0
+    },
+    "numeric": {
+      "customer_id": {
+        "min": 1,
+        "max": 20000,
+        "mean": 10000.5,
+        "std": 5773.647,
+        "q1": 4845.0,
+        "median": 9993.0,
+        "q3": 14883.0
+      },
+      "age": {
+        "min": 18,
+        "max": 74,
+        "mean": 45.8023,
+        "std": 16.427,
+        "q1": 31.0,
+        "median": 46.0,
+        "q3": 60.0
+      },
+      "income": {
+        "min": 200.0,
+        "max": 3990.74,
+        "mean": 1513.839,
+        "std": 594.2482,
+        "q1": 1089.74,
+        "median": 1493.72,
+        "q3": 1894.42
+      },
+      "visits": {
+        "min": 0.0,
+        "max": 18.0,
+        "mean": 6.0032,
+        "std": 2.4457,
+        "q1": 4.0,
+        "median": 6.0,
+        "q3": 7.0
+      },
+      "tenure_months": {
+        "min": 1,
+        "max": 119,
+        "mean": 59.7189,
+        "std": 34.5088,
+        "q1": 29.0,
+        "median": 59.0,
+        "q3": 89.0
+      },
+      "monthly_spend": {
+        "min": 13.79,
+        "max": 455.06,
+        "mean": 222.0377,
+        "std": 60.3118,
+        "q1": 178.66,
+        "median": 221.55,
+        "q3": 261.82
+      },
+      "churn": {
+        "min": 0,
+        "max": 1,
+        "mean": 0.084,
+        "std": 0.2775,
+        "q1": 0.0,
+        "median": 0.0,
+        "q3": 0.0
+      }
+    },
+    "top_values": {
+      "city": [
+        {
+          "value": "Rafah",
+          "count": 4102
+        },
+        {
+          "value": "Gaza",
+          "count": 4062
+        },
+        {
+          "value": "Jabalia",
+          "count": 4011
+        },
+        {
+          "value": "Khan Younis",
+          "count": 3962
+        },
+        {
+          "value": "Deir al-Balah",
+          "count": 3863
+        }
+      ],
+      "basket": [
+        {
+          "value": "bread milk sugar",
+          "count": 71
+        },
+        {
+          "value": "bread eggs milk",
+          "count": 67
+        },
+        {
+          "value": "bread chicken milk",
+          "count": 66
+        },
+        {
+          "value": "bread juice milk",
+          "count": 66
+        },
+        {
+          "value": "bread milk oil",
+          "count": 65
+        }
+      ]
+    }
+  },
+  "ml": {
+    "linear_regression": {
+      "target": "monthly_spend",
+      "features": [
+        "age",
+        "income",
+        "visits",
+        "tenure_months"
+      ],
+      "coefficients": [
+        -0.1203,
+        47.8391,
+        22.8162,
+        13.8246
+      ],
+      "intercept": 19.5813,
+      "rmse": 25.3143,
+      "r2": 0.8216
+    },
+    "kmeans": {
+      "k": 4,
+      "silhouette": 0.2803,
+      "cluster_sizes": {
+        "0": 5306,
+        "1": 4724,
+        "2": 5216,
+        "3": 4754
+      },
+      "centers": [
+        [
+          2.528,
+          2.012,
+          2.53,
+          2.766
+        ],
+        [
+          1.868,
+          3.301,
+          2.236,
+          1.44
+        ],
+        [
+          3.833,
+          3.13,
+          2.225,
+          1.762
+        ],
+        [
+          2.845,
+          1.803,
+          2.891,
+          0.832
+        ]
+      ]
+    },
+    "logistic_regression": {
+      "label": "churn",
+      "auc": 0.7337,
+      "accuracy": 0.9127
+    },
+    "fp_growth": {
+      "frequent_itemsets": [
+        {
+          "items": [
+            "milk"
+          ],
+          "freq": 6089
+        },
+        {
+          "items": [
+            "sugar"
+          ],
+          "freq": 5645
+        },
+        {
+          "items": [
+            "rice"
+          ],
+          "freq": 3869
+        },
+        {
+          "items": [
+            "pasta"
+          ],
+          "freq": 3797
+        },
+        {
+          "items": [
+            "eggs"
+          ],
+          "freq": 3751
+        },
+        {
+          "items": [
+            "bread"
+          ],
+          "freq": 3747
+        },
+        {
+          "items": [
+            "oil"
+          ],
+          "freq": 3746
+        },
+        {
+          "items": [
+            "cheese"
+          ],
+          "freq": 3746
+        },
+        {
+          "items": [
+            "bananas"
+          ],
+          "freq": 3719
+        },
+        {
+          "items": [
+            "chicken"
+          ],
+          "freq": 3716
+        }
+      ],
+      "rules": [
+        {
+          "if": [
+            "bread"
+          ],
+          "then": [
+            "milk"
+          ],
+          "confidence": 0.736,
+          "lift": 2.417
+        },
+        {
+          "if": [
+            "coffee"
+          ],
+          "then": [
+            "sugar"
+          ],
+          "confidence": 0.657,
+          "lift": 2.326
+        },
+        {
+          "if": [
+            "milk"
+          ],
+          "then": [
+            "bread"
+          ],
+          "confidence": 0.453,
+          "lift": 2.417
+        },
+        {
+          "if": [
+            "sugar"
+          ],
+          "then": [
+            "coffee"
+          ],
+          "confidence": 0.428,
+          "lift": 2.326
+        }
+      ]
+    }
+  },
+  "timings_sec": {
+    "descriptive_stats": 2.74,
+    "linear_regression": 1.369,
+    "kmeans": 2.959,
+    "logistic_regression": 2.017,
+    "fp_growth": 0.611,
+    "total": 14.261
+  }
+}
