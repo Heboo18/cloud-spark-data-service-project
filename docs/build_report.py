@@ -41,7 +41,7 @@ def P(text, jc="both", extra=""):
 def H2(text):
     return (f'<w:p><w:pPr><w:pStyle w:val="Heading2"/><w:bidi w:val="0"/><w:spacing w:before="240" w:after="80"/>'
             f'<w:ind w:left="360"/></w:pPr>'
-            f'{runs(text, "<w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/><w:b/>")}</w:p>')
+            f'{runs(text, "<w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/><w:b/><w:color w:val=\"7C3AED\"/>")}</w:p>')
 
 
 def BUL(items):
@@ -106,7 +106,7 @@ def FIG(name, caption, width_in=6.0):
 def TABLE(header, rows, widths, caption=None):
     total = sum(widths)
     def cell(t, w, hdr):
-        shd = '<w:shd w:val="clear" w:color="auto" w:fill="DCE6F2"/>' if hdr else ""
+        shd = '<w:shd w:val="clear" w:color="auto" w:fill="F3E8FF"/>' if hdr else ""
         rpr = "<w:b/><w:bCs/>" if hdr else ""
         return (f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/>{shd}</w:tcPr><w:p><w:pPr><w:bidi w:val="0"/><w:spacing w:before="20" w:after="20"/>'
                 f'<w:jc w:val="left"/></w:pPr>{runs(str(t), rpr + "<w:sz w:val=\"20\"/><w:szCs w:val=\"20\"/>")}</w:p></w:tc>')

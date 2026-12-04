@@ -7,8 +7,9 @@ from matplotlib.patches import FancyBboxPatch
 
 OUT = os.path.join(os.path.dirname(__file__), "img")
 os.makedirs(OUT, exist_ok=True)
-C = {"user": "#e8eef8", "run": "#dbeafe", "gcs": "#dcfce7", "fs": "#fef3c7",
-     "dp": "#fde2e2", "edge": "#334155"}
+# Sunset Pop palette: purple #7C3AED, pink #EC4899, orange #FB923C, background #FDF4FF
+C = {"user": "#FDF4FF", "run": "#EDE9FE", "gcs": "#FCE7F3", "fs": "#FFEDD5",
+     "dp": "#F5D0FE", "edge": "#4C1D95"}
 
 
 def box(ax, x, y, w, h, text, color, fs=10, bold=False):
@@ -27,7 +28,7 @@ def arrow(ax, x1, y1, x2, y2, label="", fs=8.5, off=(0, 0.12)):
 
 def architecture():
     fig, ax = plt.subplots(figsize=(12, 7.2)); ax.set_xlim(0, 12); ax.set_ylim(0, 7.2); ax.axis("off")
-    ax.add_patch(FancyBboxPatch((2.6, 0.2), 9.2, 6.8, boxstyle="round,pad=0.02", fc="#f8fafc", ec="#94a3b8", ls="--"))
+    ax.add_patch(FancyBboxPatch((2.6, 0.2), 9.2, 6.8, boxstyle="round,pad=0.02", fc="#FDF4FF", ec="#C084FC", ls="--"))
     ax.text(7.2, 6.75, "Google Cloud Platform (project, region us-central1)", ha="center", fontsize=11, color="#475569")
     box(ax, 0.2, 3.2, 1.9, 1.2, "User\n(web browser)", C["user"], 11, True)
     box(ax, 3.0, 3.0, 2.6, 1.6, "Cloud Run\nFlask web app\n(UI + REST, gunicorn)", C["run"], 10, True)
@@ -40,7 +41,7 @@ def architecture():
     for i, y in enumerate([3.2, 2.45, 1.7]):
         box(ax, 9.6, y, 1.85, 0.55, f"Worker {i+1 if i<2 else 'n'}: executors", "white", 8.5)
     ax.text(10.52, 1.25, "n = 1, 2, 4, 8", ha="center", fontsize=8.5, style="italic")
-    box(ax, 6.6, 2.75, 2.4, 1.3, "Dataproc Jobs API\n(submit PySpark job,\npoll status)", "#ede9fe", 9.5, True)
+    box(ax, 6.6, 2.75, 2.4, 1.3, "Dataproc Jobs API\n(submit PySpark job,\npoll status)", "#FBCFE8", 9.5, True)
     arrow(ax, 2.1, 3.95, 3.0, 3.95, "HTTPS", off=(0, 0.15))
     arrow(ax, 3.0, 3.65, 2.1, 3.65, "HTML/JSON", off=(0, -0.3))
     arrow(ax, 5.6, 4.3, 6.6, 5.4, "upload / read\nresults", off=(-0.2, 0.15))
@@ -99,7 +100,7 @@ def sequence():
     fig, ax = plt.subplots(figsize=(11.5, 6.4)); ax.set_xlim(0, 11); ax.set_ylim(0, 6.4); ax.axis("off")
     for a, x in zip(actors, xs):
         box(ax, x - 0.8, 5.6, 1.6, 0.7, a, C["run"], 9.5, True)
-        ax.plot([x, x], [0.2, 5.6], color="#94a3b8", ls="--", lw=1)
+        ax.plot([x, x], [0.2, 5.6], color="#C084FC", ls="--", lw=1)
     msgs = [(0, 1, "1. login + upload file"), (1, 2, "2. store dataset"), (1, 3, "3. save dataset metadata"),
             (0, 1, "4. Run Spark analysis"), (1, 4, "5. submit PySpark job"), (1, 3, "6. job status = RUNNING"),
             (4, 2, "7. read data, write results JSON"), (1, 4, "8. poll job state → DONE"),
@@ -115,7 +116,7 @@ def sequence():
 def usecase():
     fig, ax = plt.subplots(figsize=(10, 5)); ax.set_xlim(0, 10); ax.set_ylim(0, 5); ax.axis("off")
     ax.text(0.9, 2.2, "☺", fontsize=40, ha="center"); ax.text(0.9, 1.6, "Analyst", ha="center", fontweight="bold")
-    ax.add_patch(FancyBboxPatch((2.4, 0.2), 7.3, 4.6, boxstyle="round,pad=0.02", fc="#f8fafc", ec=C["edge"]))
+    ax.add_patch(FancyBboxPatch((2.4, 0.2), 7.3, 4.6, boxstyle="round,pad=0.02", fc="#FDF4FF", ec=C["edge"]))
     ax.text(6.05, 4.55, "Cloud Spark Analytics", ha="center", fontweight="bold")
     ucs = ["UC1 Sign in", "UC2 Upload dataset", "UC3 List datasets", "UC4 Run Spark analysis",
            "UC5 Track job status", "UC6 View statistics & ML results", "UC7 Download results (JSON)"]
