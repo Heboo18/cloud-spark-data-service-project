@@ -112,7 +112,8 @@ def submit_job(job_id, dataset, options):
                                capture_output=True, text=True)
             error = ""
             if p.returncode != 0:
-                lines = [l for l in p.stderr.splitlines() if "Exception" in l or "Error" in l]
+                output = (p.stdout + p.stderr).splitlines()
+                lines = [l for l in output if "Exception:" in l or "Error:" in l]
                 error = "\n".join(lines[-3:])
             save_doc("jobs", job_id, {"status": "COMPLETED" if p.returncode == 0 else "FAILED",
                                       "finished": now(), "error": error})

@@ -1,0 +1,248 @@
+{
+  "measures": {
+    "rows": 2010000,
+    "columns": 9,
+    "column_types": {
+      "customer_id": "int",
+      "age": "int",
+      "income": "double",
+      "visits": "double",
+      "tenure_months": "int",
+      "city": "string",
+      "monthly_spend": "double",
+      "churn": "int",
+      "basket": "string"
+    },
+    "missing_values": {
+      "customer_id": 0,
+      "age": 0,
+      "income": 20048,
+      "visits": 20092,
+      "tenure_months": 0,
+      "city": 0,
+      "monthly_spend": 0,
+      "churn": 0,
+      "basket": 0
+    },
+    "distinct_values": {
+      "customer_id": 2000000,
+      "age": 57,
+      "income": 273379,
+      "visits": 23,
+      "tenure_months": 119,
+      "city": 5,
+      "monthly_spend": 38420,
+      "churn": 2,
+      "basket": 741
+    },
+    "duplicate_rows": 10000,
+    "statistics": {
+      "age": {
+        "count": "2010000",
+        "mean": "45.9913631840796",
+        "stddev": "16.44678211901685",
+        "min": "18",
+        "max": "74"
+      },
+      "income": {
+        "count": "1989952",
+        "mean": "1503.898113185674",
+        "stddev": "591.63917373584",
+        "min": "200.0",
+        "max": "4687.1"
+      },
+      "visits": {
+        "count": "1989908",
+        "mean": "6.001441272661852",
+        "stddev": "2.448819176106208",
+        "min": "0.0",
+        "max": "22.0"
+      },
+      "tenure_months": {
+        "count": "2010000",
+        "mean": "59.982369651741294",
+        "stddev": "34.329542350364505",
+        "min": "1",
+        "max": "119"
+      },
+      "monthly_spend": {
+        "count": "2010000",
+        "mean": "221.32129437312264",
+        "stddev": "59.93855178825607",
+        "min": "-30.0",
+        "max": "559.13"
+      },
+      "churn": {
+        "count": "2010000",
+        "mean": "0.08488457711442786",
+        "stddev": "0.27870992865147387",
+        "min": "0",
+        "max": "1"
+      }
+    }
+  },
+  "preparation": {
+    "operations": [
+      "removed rows with missing values",
+      "removed duplicate rows"
+    ],
+    "rows_before": 2010000,
+    "rows_after": 1960318
+  },
+  "results": {
+    "regression": {
+      "target": "monthly_spend",
+      "features": [
+        "age",
+        "income",
+        "visits",
+        "tenure_months",
+        "churn"
+      ],
+      "coefficients": {
+        "age": -0.0,
+        "income": 0.08,
+        "visits": 9.501,
+        "tenure_months": 0.4,
+        "churn": 0.021
+      },
+      "r2": 0.826,
+      "rmse": 25.037
+    },
+    "kmeans": {
+      "k": 4,
+      "features": [
+        "age",
+        "income",
+        "visits",
+        "tenure_months",
+        "monthly_spend",
+        "churn"
+      ],
+      "silhouette": 0.667,
+      "cluster_sizes": {
+        "0": 661208,
+        "1": 354383,
+        "2": 303949,
+        "3": 640778
+      },
+      "centers": [
+        [
+          46.0,
+          1260.41,
+          6.0,
+          59.96,
+          201.81,
+          0.08
+        ],
+        [
+          45.97,
+          646.34,
+          5.99,
+          59.97,
+          152.5,
+          0.09
+        ],
+        [
+          46.0,
+          2422.91,
+          6.01,
+          60.07,
+          295.01,
+          0.08
+        ],
+        [
+          45.98,
+          1795.19,
+          6.01,
+          59.99,
+          244.72,
+          0.08
+        ]
+      ]
+    },
+    "fpgrowth": {
+      "rules": [
+        {
+          "if": [
+            "bread"
+          ],
+          "then": [
+            "milk"
+          ],
+          "confidence": 0.74,
+          "lift": 2.462
+        },
+        {
+          "if": [
+            "coffee"
+          ],
+          "then": [
+            "sugar"
+          ],
+          "confidence": 0.654,
+          "lift": 2.295
+        },
+        {
+          "if": [
+            "milk"
+          ],
+          "then": [
+            "bread"
+          ],
+          "confidence": 0.46,
+          "lift": 2.462
+        },
+        {
+          "if": [
+            "sugar"
+          ],
+          "then": [
+            "coffee"
+          ],
+          "confidence": 0.429,
+          "lift": 2.295
+        }
+      ]
+    },
+    "groupby": {
+      "group_by": "city",
+      "table": [
+        {
+          "city": "Deir al-Balah",
+          "count": 392460,
+          "avg_monthly_spend": 221.31
+        },
+        {
+          "city": "Gaza",
+          "count": 392224,
+          "avg_monthly_spend": 221.51
+        },
+        {
+          "city": "Khan Younis",
+          "count": 392126,
+          "avg_monthly_spend": 221.38
+        },
+        {
+          "city": "Jabalia",
+          "count": 391812,
+          "avg_monthly_spend": 221.17
+        },
+        {
+          "city": "Rafah",
+          "count": 391696,
+          "avg_monthly_spend": 221.24
+        }
+      ]
+    }
+  },
+  "times": {
+    "measures": 22.91,
+    "preparation": 9.63,
+    "regression": 21.66,
+    "kmeans": 72.36,
+    "fpgrowth": 35.98,
+    "groupby": 2.21,
+    "total": 172.63
+  }
+}

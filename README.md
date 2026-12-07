@@ -33,6 +33,7 @@ in **Firestore** (NoSQL) and the website runs on **Cloud Run**.
 | `data/sample_customers.csv` | small dataset for testing (20,100 rows) |
 | `results/` | benchmark results and chart |
 | `screenshots/` | screenshots of the website |
+| `report/` | the project report (Word and PDF) and its diagrams |
 
 ## Spark tasks
 
