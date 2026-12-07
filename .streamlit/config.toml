@@ -1,0 +1,10 @@
+# Sunset Pop colors (purple and pink)
+[theme]
+primaryColor = "#7C3AED"
+backgroundColor = "#FDF4FF"
+secondaryBackgroundColor = "#FCE7F3"
+textColor = "#2E1065"
+font = "sans serif"
+
+[client]
+toolbarMode = "viewer"

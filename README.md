@@ -1,93 +1,74 @@
-# Cloud Spark Analytics – Cloud-Based Parallel Data Processing Service
+# Cloud-Based Parallel Data Processing Service
 
-SICT 4313 Cloud and Distributed Systems project, Faculty of Information Technology,
-The Islamic University of Gaza. Instructor: Dr. Rebhi S. Baraka.
-
-**Team**
+Project of **SICT 4313 Cloud and Distributed Systems** – Faculty of IT, Islamic University of Gaza.
+Instructor: Dr. Rebhi S. Baraka.
 
 | Name | Student ID |
 |---|---|
 | Heba Abu Al-Laban | 220203135 |
-| _(to be added)_ | |
-| _(to be added)_ | |
+| (to be added) | |
+| (to be added) | |
 
-A web service where a user uploads a dataset (CSV / JSON / Parquet), inspects it, chooses
-data preparation operations and analytics tasks, and submits a job that is executed in
-parallel by **Apache Spark on Google Cloud Dataproc**. Outputs are saved in **Cloud
-Storage**, dataset/job metadata in **Firestore (NoSQL)**, and the web UI runs on **Cloud Run**.
+## What it does
 
-## Features
+A website where the user:
+1. uploads a dataset (CSV, JSON or Parquet) and sees its basic information,
+2. chooses data preparation operations and analytics tasks,
+3. submits a job that **Apache Spark** runs on a **Google Cloud Dataproc** cluster,
+4. follows the job status (QUEUED, RUNNING, COMPLETED, FAILED) and sees and downloads the results.
 
-| Spec | Feature |
+Datasets and results are saved in **Cloud Storage**, information about datasets and jobs
+in **Firestore** (NoSQL) and the website runs on **Cloud Run**.
+
+## Files
+
+| File | What it is |
 |---|---|
-| 2.1 | Upload CSV, JSON (one record per line) or Parquet; format, size, columns and a preview are shown right away |
-| 2.2 | Datasets in Cloud Storage; the Spark job reads them from `gs://` and writes all outputs to `gs://<bucket>/results/<job>/` |
-| 2.3 | Job status QUEUED → RUNNING → COMPLETED / FAILED, submitted/started/finished time, duration, error message, job history |
-| 2.4 | Spark data measures (rows, columns, types, missing count and %, distinct, duplicates, min, max, mean, median, std, size) before and after preparation; operations: fill missing (mean/median), drop missing, remove duplicates, filter (Spark SQL), rename columns; prepared data saved as Parquet |
-| 2.5 | Linear Regression and Logistic Regression (supervised), K-Means (unsupervised), FP-Growth association rules, correlation analysis; every task saved as `task_<name>.json` |
-| 3 | `benchmark/run_benchmark.py`: 1/2/4/8 workers, 3 runs each, speedup and efficiency per task |
+| `app.py` | the website (Streamlit) |
+| `spark_job.py` | the Spark job: data measures, preparation and 4 tasks |
+| `benchmark.py` | performance experiment with 1, 2, 4 and 8 workers |
+| `generate_data.py` | makes a synthetic customers dataset |
+| `deploy.sh` | creates everything on Google Cloud |
+| `Dockerfile`, `requirements.txt` | to run the website on Cloud Run |
+| `data/sample_customers.csv` | small dataset for testing (20,100 rows) |
+| `results/` | benchmark results and chart |
+| `screenshots/` | screenshots of the website |
 
-```
-app/            Flask web app (UI, upload, job form, monitoring, results)
-spark_jobs/     analyze.py – the distributed PySpark job
-benchmark/      run_benchmark.py, plot_results.py, results/
-deploy/         deploy_gcp.sh, resize_cluster.sh
-data/           generate_dataset.py + sample_customers.csv (20,100 rows)
-docs/           Project_Report.docx, build_report.py, make_diagrams.py, img/
-Dockerfile      container for Cloud Run
-```
+## Spark tasks
 
-## Run locally (no cloud account needed)
+1. **Linear Regression** (supervised): predict `monthly_spend`
+2. **K-Means** (unsupervised): group customers into k clusters
+3. **FP-Growth**: association rules from the shopping baskets
+4. **Group by**: number of customers and average spend for each city
 
-Requires Python 3.10+ and Java 17/21.
+## Run on my computer
 
-```bash
-python -m venv venv && source venv/bin/activate
-pip install -r requirements-dev.txt
-APP_PASS=test123 SPARK_MASTER='local[4]' python -m app.main
-# open http://localhost:8080  (user: admin / password: test123)
-```
-
-Upload `data/sample_customers.csv`, choose the operations and press **Submit Spark job**.
-
-Run the Spark job directly:
+Needs Python and Java.
 
 ```bash
-spark-submit --master 'local[4]' spark_jobs/analyze.py --input data/sample_customers.csv \
-  --output out --prep fill_missing,drop_duplicates --tasks regression,classification,kmeans,fpgrowth,correlation
+pip install -r requirements.txt pyspark matplotlib
 ```
+
+```bash
+streamlit run app.py
+```
+
+Open http://localhost:8501, the password is `1234`.
 
 ## Deploy on Google Cloud
 
 ```bash
-export GCP_PROJECT=your-project-id APP_PASS=your-password WORKERS=2
-./deploy/deploy_gcp.sh          # prints the public Cloud Run URL at the end
+bash deploy.sh my-project-id my-password
 ```
 
-The script enables the APIs, creates the bucket, the Firestore database, a Dataproc
-cluster (n2-standard-2 machines) and deploys the web app to Cloud Run.
-
-## Performance experiment (1, 2, 4, 8 workers)
+## Performance experiment
 
 ```bash
-python data/generate_dataset.py --rows 2000000 --out customers_2M.csv
-gcloud storage cp customers_2M.csv gs://$GCS_BUCKET/datasets/customers_2M.csv
-./deploy/resize_cluster.sh 8                     # 1 master + 8 workers = 18 vCPU
-python benchmark/run_benchmark.py --mode dataproc \
-  --input gs://$GCS_BUCKET/datasets/customers_2M.csv --out-prefix gs://$GCS_BUCKET/benchmark \
-  --executor-cores 2 --executor-memory 5g
-python benchmark/plot_results.py
-./deploy/resize_cluster.sh 2                     # back to the normal size
+python generate_data.py --rows 2000000 --out customers_2M.csv
+gcloud storage cp customers_2M.csv gs://my-project-id-spark-data/datasets/
+gcloud dataproc clusters update spark-cluster --region=us-central1 --num-workers=8
+python benchmark.py --mode cloud --input gs://my-project-id-spark-data/datasets/customers_2M.csv --bucket my-project-id-spark-data
 ```
 
-With 8 workers in the cluster, each configuration n limits Spark to n executors that each
-use a whole worker (dynamic allocation off) – the "equivalent worker configuration" of the
-specification, since a Dataproc cluster cannot have fewer than 2 workers.
-`--mode local` runs the same experiment on one machine (one core = one worker).
-
-## Rebuild the report
-
-```bash
-python docs/make_diagrams.py
-python docs/build_report.py <unpacked-template-dir> docs/img benchmark/results/benchmark.json <summary.json of a full run>
-```
+Dataproc needs at least 2 workers, so we use a cluster with 8 workers and tell Spark to use
+only 1, 2, 4 or 8 executors (one executor on each worker).

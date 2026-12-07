@@ -1,6 +1,6 @@
 venv/
 __pycache__/
-local_store/
-benchmark/results/result_*.json
-*.pyc
+local_data/
+benchmark_out/
+customers_2M.csv
 spark-warehouse/
